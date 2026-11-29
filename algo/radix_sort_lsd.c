@@ -6,7 +6,7 @@
 /*   By: aisfi <marvin@42.fr>                       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 10:13:09 by aisfi             #+#    #+#             */
-/*   Updated: 2026/11/29 17:54:38 by aisfi            ###   ########.fr       */
+/*   Updated: 2026/11/29 18:33:55 by aisfi            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,6 +45,7 @@ static void	radix_u(t_ctr *s, int bit, int *rk)
 {
 	int	value;
 	int	i;
+	int	bits;
 
 	i = 0;
 	while (i < s->a->capacity)
