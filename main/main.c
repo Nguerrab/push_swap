@@ -6,7 +6,7 @@
 /*   By: nguerrab <nguerrab@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 11:19:02 by nguerrab          #+#    #+#             */
-/*   Updated: 2026/11/29 17:32:13 by nguerrab         ###   ########.fr       */
+/*   Updated: 2026/11/29 17:56:03 by aisfi            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,7 @@ int	add_to(t_ctr *s, int ac, char **av)
 	i = 0;
 	while (c < ac)
 	{
-		if (!isallnum(av[c]) || !isnum(av[c])))
+		if (!isallnum(av[c]) || !isnum(av[c]))
 		{
 			stack_free(s->a);
 			stack_free(s->b);

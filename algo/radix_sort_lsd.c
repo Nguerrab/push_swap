@@ -6,7 +6,7 @@
 /*   By: aisfi <marvin@42.fr>                       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 10:13:09 by aisfi             #+#    #+#             */
-/*   Updated: 2026/11/29 16:23:36 by nguerrab         ###   ########.fr       */
+/*   Updated: 2026/11/29 17:54:38 by aisfi            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,11 +67,10 @@ void	radix_sort(t_ctr *s)
 	rk = ranking(s->a);
 	if (!rk)
 		error();
-	bit = 0;
 	bits = get_max_bits(ft_index(get_max(s->a), rk, s->a));
-	while (bit < bits)
+	while (i < bits)
 	{
-		radix_u(s, bit, rk);
+		radix_u(s, i, rk);
 		while (s->b->size > 0)
 			pa(s);
 		if (stack_is_sorted(s->a))
