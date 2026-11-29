@@ -6,13 +6,13 @@
 /*   By: aisfi <marvin@42.fr>                       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:38:21 by aisfi             #+#    #+#             */
-/*   Updated: 2026/11/28 19:03:10 by aisfi            ###   ########.fr       */
+/*   Updated: 2026/11/29 15:31:38 by nguerrab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../header/push_swap.h"
 
-void	disorder(t_ctr *s)
+float	disorder(t_stack *a)
 {
 	float	mistakes;
 	float	total_pairs;
@@ -23,20 +23,20 @@ void	disorder(t_ctr *s)
 	mistakes = 0;
 	total_pairs = 0;
 	i = 0;
-	if (s->a->size < 2)
-		return ;
-	while (i < s->a->size)
+	if (a->size < 2)
+		return (0);
+	while (i < a->size)
 	{
 		j = i + 1;
-		while (j < s->a->size)
+		while (j < a->size)
 		{
 			total_pairs++;
-			value = s->a->arr[(s->a->head + i) % s->a->capacity];
-			if (value > s->a->arr[(s->a->head + j) % s->a->capacity])
+			value = a->arr[(a->head + i) % a->capacity];
+			if (value > a->arr[(a->head + j) % a->capacity])
 				mistakes++;
 			j++;
 		}
 		i++;
 	}
-	s->disorder = mistakes / total_pairs;
+	return (mistakes / total_pairs);
 }

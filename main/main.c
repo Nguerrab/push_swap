@@ -6,11 +6,11 @@
 /*   By: nguerrab <nguerrab@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 11:19:02 by nguerrab          #+#    #+#             */
-/*   Updated: 2026/11/29 16:08:14 by aisfi            ###   ########.fr       */
+/*   Updated: 2026/11/29 17:56:03 by aisfi            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "./header/push_swap.h"
+#include "../header/push_swap.h"
 
 static	void	find(char *av, int *c)
 {
@@ -58,7 +58,7 @@ int	add_to(t_ctr *s, int ac, char **av)
 	i = 0;
 	while (c < ac)
 	{
-		if (isallnum(av[c]) == 0 || (isallnum(av[c]) && !isnum(av[c])))
+		if (!isallnum(av[c]) || !isnum(av[c]))
 		{
 			stack_free(s->a);
 			stack_free(s->b);
@@ -101,11 +101,19 @@ int	main(int argc, char **argv)
 	t_ctr	*s;
 	int		flag;
 	int		c;
+	int		bench;
 
 	if (argc < 2)
 		return (0);
 	s = NULL;
-	c = check_flag(argc, argv, &flag);
+	flag = 0;
+	bench = 0;
+	if (ft_memcmp(argv[1], "--bench", ft_strlen(argv[1])) == 0)
+		bench = 1;
+	if (bench == 1)
+		c = check_flag(argc - 1, argv + 1, &flag);
+	else
+		c = check_flag(argc, argv, &flag);
 	if (flag != 0)
 	{
 		if (argc < 3)
@@ -117,10 +125,13 @@ int	main(int argc, char **argv)
 		s = ctr_int(c);
 	if (!s)
 		error();
-	ifelse(flag, argc, argv, s);
-	push_swap(s, flag);
-	bench(s);
-	print_arr(s->a);
+	if (bench != 0 && flag != 0)
+		ifelse(bench, argc - 1, argv + 1, s);
+	else if (bench != 0)
+		ifelse(bench, argc, argv, s);
+	else
+		ifelse(flag, argc, argv, s);
+	push_swap(s, flag, disorder(s->a), bench);
 	stack_free(s->a);
 	stack_free(s->b);
 	free(s);
