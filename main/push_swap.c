@@ -6,7 +6,7 @@
 /*   By: nguerrab <nguerrab@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 15:31:12 by nguerrab          #+#    #+#             */
-/*   Updated: 2026/11/29 18:38:04 by aisfi            ###   ########.fr       */
+/*   Updated: 2026/11/29 19:22:48 by aisfi            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@ void	push_swap(t_ctr *s, int flag, float disorder, int bench)
 		return ;
 	if (flag == 0 || flag == 4)
 	{
+		s->adaptive = 1;
 		if (disorder < 0.2)
 			select_sort(s);
 		else if (disorder >= 0.2 && disorder < 0.5)
@@ -35,5 +36,5 @@ void	push_swap(t_ctr *s, int flag, float disorder, int bench)
 			radix_sort(s);
 	}
 	if (bench == 1)
-		write(1, "bench\n", 6);
+		bench(s);
 }

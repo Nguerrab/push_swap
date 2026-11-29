@@ -6,7 +6,7 @@
 /*   By: nguerrab <nguerrab@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 19:52:55 by nguerrab          #+#    #+#             */
-/*   Updated: 2026/11/28 13:37:56 by aisfi            ###   ########.fr       */
+/*   Updated: 2026/11/29 19:12:07 by aisfi            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,4 +96,8 @@ void	chunk_sort(t_ctr *s)
 	}
 	sort_b(s);
 	free(rk);
+	if (s->adaptive)
+		s->strategy = ft_strdup("Adaptive / O(n\u221An)");
+	else
+		s->strategy = ft_strdup("Simple / O(n\u221An)");
 }

@@ -6,7 +6,7 @@
 /*   By: aisfi <marvin@42.fr>                       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 10:13:09 by aisfi             #+#    #+#             */
-/*   Updated: 2026/11/29 18:33:55 by aisfi            ###   ########.fr       */
+/*   Updated: 2026/11/29 19:13:49 by aisfi            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,10 +68,11 @@ void	radix_sort(t_ctr *s)
 	rk = ranking(s->a);
 	if (!rk)
 		error();
+	bit = 0;
 	bits = get_max_bits(ft_index(get_max(s->a), rk, s->a));
-	while (i < bits)
+	while (bit < bits)
 	{
-		radix_u(s, i, rk);
+		radix_u(s, bit, rk);
 		while (s->b->size > 0)
 			pa(s);
 		if (stack_is_sorted(s->a))
@@ -79,4 +80,8 @@ void	radix_sort(t_ctr *s)
 		bit++;
 	}
 	free(rk);
+	if (s->adaptive)
+		s->strategy = ft_strdup("Adaptive / O(nlog(n))");
+	else
+		s->strategy = ft_strdup("Simple / O(nlog(n))");	
 }
