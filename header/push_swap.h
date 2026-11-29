@@ -6,7 +6,7 @@
 /*   By: aisfi <marvin@42.fr>                       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 15:46:18 by aisfi             #+#    #+#             */
-/*   Updated: 2026/11/28 12:13:06 by aisfi            ###   ########.fr       */
+/*   Updated: 2026/11/29 18:04:07 by aisfi            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,20 @@ typedef struct s_ctr
 {
 	t_stack	*a;
 	t_stack	*b;
+	int	total_ops;
+	int	disorder;
+	int	strategy;
+	int	pa;
+	int	pb
+	int	sa;
+	int	sb;
+	int	ss;
+	int	ra;
+	int	rb;
+	int	rr;
+	int	rra;
+	int	rrb;
+	int	rrr;
 }	t_ctr;
 
 int		stack_is_sorted(t_stack *s);
