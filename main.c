@@ -6,7 +6,7 @@
 /*   By: nguerrab <nguerrab@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 11:19:02 by nguerrab          #+#    #+#             */
-/*   Updated: 2026/11/28 18:38:07 by aisfi            ###   ########.fr       */
+/*   Updated: 2026/11/29 16:08:14 by aisfi            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -120,6 +120,7 @@ int	main(int argc, char **argv)
 	ifelse(flag, argc, argv, s);
 	push_swap(s, flag);
 	bench(s);
+	print_arr(s->a);
 	stack_free(s->a);
 	stack_free(s->b);
 	free(s);

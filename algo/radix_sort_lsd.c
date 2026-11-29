@@ -6,7 +6,7 @@
 /*   By: aisfi <marvin@42.fr>                       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 10:13:09 by aisfi             #+#    #+#             */
-/*   Updated: 2026/11/28 18:15:05 by aisfi            ###   ########.fr       */
+/*   Updated: 2026/11/29 16:09:27 by aisfi            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,16 +41,16 @@ static int	get_max_bits(int max_value)
 	return (bits);
 }
 
-static void	radix_u(t_ctr *s, int bits, int *rk)
+static void	radix_u(t_ctr *s, int bit, int *rk)
 {
 	int	value;
 	int	i;
 
 	i = 0;
-	while (i < bits)
+	while (i < s->a->capacity)
 	{
 		value = ft_index(s->a->arr[s->a->head], rk, s->a);
-		if ((value >> i) & 1)
+		if ((value >> bit) & 1)
 			ra(s);
 		else
 			pb(s);
@@ -68,10 +68,10 @@ void	radix_sort(t_ctr *s)
 	rk = ranking(s->a);
 	if (!rk)
 		error();
-	bits = get_max_bits(get_max(s->a));
+	bits = get_max_bits(ft_index(get_max(s->a), rk, s->a));
 	while (i < bits)
 	{
-		radix_u(s, bits, rk);
+		radix_u(s, i, rk);
 		while (s->b->size > 0)
 			pa(s);
 		if (stack_is_sorted(s->a))
