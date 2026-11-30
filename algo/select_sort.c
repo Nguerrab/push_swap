@@ -6,7 +6,7 @@
 /*   By: aisfi <marvin@42.fr>                       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 10:52:54 by aisfi             #+#    #+#             */
-/*   Updated: 2026/11/28 13:22:39 by aisfi            ###   ########.fr       */
+/*   Updated: 2026/11/29 19:10:38 by aisfi            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,4 +70,8 @@ void	select_sort(t_ctr *s)//valid
 	}
 	while (s->b->size > 0)
 		pa(s);
+	if (s->adaptive)
+		s->strategy = ft_strdup("Adaptive / O(n\u00B2)");
+	else
+		s->strategy = ft_strdup("Simple / O(n\u00B2)");
 }

@@ -1,42 +1,44 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   disorder.c                                         :+:      :+:    :+:   */
+/*   stack_U3.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: aisfi <marvin@42.fr>                       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/26 14:38:21 by aisfi             #+#    #+#             */
-/*   Updated: 2026/11/29 15:31:38 by nguerrab         ###   ########.fr       */
+/*   Created: 2026/11/29 19:23:41 by aisfi             #+#    #+#             */
+/*   Updated: 2026/11/29 19:32:41 by aisfi            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../header/push_swap.h"
 
-float	disorder(t_stack *a)
+void	ft_bzero(void *s, size_t n)
 {
-	float	mistakes;
-	float	total_pairs;
-	int		i;
-	int		j;
-	int		value;
+	unsigned char	*b;
+	size_t			i;
 
-	mistakes = 0;
-	total_pairs = 0;
+	b = (unsigned char *)s;
 	i = 0;
-	if (a->size < 2)
-		return (0);
-	while (i < a->size)
+	while (i < n)
+		b[i++] = 0;
+}
+
+char	*ft_strdup(char *s)
+{
+	char	*dup;
+	int	len;
+	int	i;
+
+	i = 0;
+	len = ft_strlen(s);
+	dup = malloc(len + 1);
+	if (!dup)
+		return (NULL);
+	while (s[i])
 	{
-		j = i + 1;
-		while (j < a->size)
-		{
-			total_pairs++;
-			value = a->arr[(a->head + i) % a->capacity];
-			if (value > a->arr[(a->head + j) % a->capacity])
-				mistakes++;
-			j++;
-		}
+		dup[i] = s[i];
 		i++;
 	}
-	return (mistakes / total_pairs);
+	dup[i] = '\0';
+	return (dup);
 }
