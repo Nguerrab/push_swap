@@ -6,11 +6,12 @@
 /*   By: nguerrab <nguerrab@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 14:30:56 by nguerrab          #+#    #+#             */
-/*   Updated: 2026/11/26 14:43:11 by nguerrab         ###   ########.fr       */
+/*   Updated: 2026/11/30 10:57:24 by aisfi            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../header/push_swap.h"
+#include "../header/ft_printf.h"
 
 int	repetition(t_ctr *s, int n, int *i)
 {
@@ -36,33 +37,10 @@ void	print_arr(t_stack *s)
 	while (i < s->size)
 	{
 		index = (s->head + i) % s->capacity;
-		ft_putnbr(s->arr[index]);
+		ft_printf(1, "%d", s->arr[index]);
 		write(1, ", ", 2);
 		i++;
 	}
-}
-
-static void	print(long nb)
-{
-	char	c;
-
-	if (nb < 0)
-	{
-		write(1, "-", 1);
-		nb = -nb;
-	}
-	if (nb >= 10)
-		print(nb / 10);
-	c = (nb % 10) + '0';
-	write(1, &c, 1);
-}
-
-void	ft_putnbr(int n)
-{
-	long	nb;
-
-	nb = (long)n;
-	print(nb);
 }
 
 void	ifelse(int flag, int argc, char **argv, t_ctr *s)

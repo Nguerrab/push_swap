@@ -6,7 +6,7 @@
 /*   By: aisfi <marvin@42.fr>                       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 10:13:09 by aisfi             #+#    #+#             */
-/*   Updated: 2026/11/29 19:13:49 by aisfi            ###   ########.fr       */
+/*   Updated: 2026/11/30 14:31:07 by aisfi            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,5 +83,5 @@ void	radix_sort(t_ctr *s)
 	if (s->adaptive)
 		s->strategy = ft_strdup("Adaptive / O(nlog(n))");
 	else
-		s->strategy = ft_strdup("Simple / O(nlog(n))");	
+		s->strategy = ft_strdup("Complex / O(nlog(n))");	
 }
