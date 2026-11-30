@@ -6,12 +6,11 @@
 /*   By: aisfi <marvin@42.fr>                       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:38:21 by aisfi             #+#    #+#             */
-/*   Updated: 2026/11/29 17:32:03 by nguerrab         ###   ########.fr       */
+/*   Updated: 2026/11/30 10:02:39 by aisfi            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../header/push_swap.h"
-
 float	disorder(t_stack *a)
 {
 	float	mistakes;

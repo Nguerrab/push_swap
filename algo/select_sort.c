@@ -6,7 +6,7 @@
 /*   By: aisfi <marvin@42.fr>                       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 10:52:54 by aisfi             #+#    #+#             */
-/*   Updated: 2026/11/29 19:10:38 by aisfi            ###   ########.fr       */
+/*   Updated: 2026/11/30 14:30:37 by aisfi            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,7 @@ static void	move_to_min(int min, t_ctr *s)
 void	select_sort(t_ctr *s)//valid
 {
 	int		min;
-
+	
 	while (s->a->size > 0)
 	{
 		min = min_rotation(s->a);

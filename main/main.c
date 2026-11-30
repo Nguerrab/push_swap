@@ -6,7 +6,7 @@
 /*   By: nguerrab <nguerrab@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 11:19:02 by nguerrab          #+#    #+#             */
-/*   Updated: 2026/11/29 18:37:32 by aisfi            ###   ########.fr       */
+/*   Updated: 2026/11/30 11:04:35 by aisfi            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -131,9 +131,11 @@ int	main(int argc, char **argv)
 		ifelse(bench, argc, argv, s);
 	else
 		ifelse(flag, argc, argv, s);
-	push_swap(s, flag, disorder(s->a), bench);
+	s->disorder = disorder(s->a);
+	push_swap(s, flag, s->disorder, bench);
 	stack_free(s->a);
 	stack_free(s->b);
+	free(s->strategy);
 	free(s);
 	return (0);
 }
