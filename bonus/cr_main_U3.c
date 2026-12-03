@@ -1,16 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   bubble_U.c                                         :+:      :+:    :+:   */
+/*   cr_main_U3.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: nguerrab <nguerrab@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/23 20:02:34 by nguerrab          #+#    #+#             */
-/*   Updated: 2026/11/26 14:39:11 by nguerrab         ###   ########.fr       */
+/*   Created: 2026/12/03 11:38:55 by nguerrab          #+#    #+#             */
+/*   Updated: 2026/12/03 11:38:56 by nguerrab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../header/push_swap.h" 
+#include "cr_push_swap.h" 
 
 static	void	skip_spaces(char *str, int *i)
 {
@@ -47,9 +47,9 @@ static	int	parse_number(char *str, int *i, long long *result, long long *lm)
 	return (1);
 }
 
-static	int	add_number(int number, t_ctr *s, int *i)
+static	int	add_number(int number, t_cr_ctr *s, int *i)
 {
-	if (repetition(s, number, i) == 0)
+	if (cr_repetition(s, number, i) == 0)
 		return (0);
 	s->a->arr[*i] = number;
 	s->a->size++;
@@ -57,7 +57,7 @@ static	int	add_number(int number, t_ctr *s, int *i)
 	return (1);
 }
 
-int	valid_add(char *av, t_ctr *s, int *i)
+int	cr_valid_add(char *av, t_cr_ctr *s, int *i)
 {
 	long long	limit;
 	long long	result;

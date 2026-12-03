@@ -1,40 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   main_U.c                                           :+:      :+:    :+:   */
+/*   cr_main_U.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: nguerrab <nguerrab@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/20 18:44:35 by nguerrab          #+#    #+#             */
-/*   Updated: 2026/11/28 13:24:30 by aisfi            ###   ########.fr       */
+/*   Created: 2026/12/03 11:38:40 by nguerrab          #+#    #+#             */
+/*   Updated: 2026/12/03 11:38:42 by nguerrab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../header/push_swap.h"
+#include "cr_push_swap.h"
 
-int	ft_memcmp(void *s1, void *s2, int n)
-{
-	unsigned char	*c1;
-	unsigned char	*c2;
-	int				i;
-
-	i = 0;
-	if (s1 == s2)
-		return (0);
-	c1 = (unsigned char *)s1;
-	c2 = (unsigned char *)s2;
-	if (ft_strlen((char *)c1) != ft_strlen((char *)c2))
-		return (-1);
-	while (i < n)
-	{
-		if (c1[i] != c2[i])
-			return (-1);
-		i++;
-	}
-	return (0);
-}
-
-int	isallnum(char *av)
+int	cr_isallnum(char *av)
 {
 	int	i;
 
@@ -51,7 +29,7 @@ int	isallnum(char *av)
 	return (1);
 }
 
-int	isnum(char *av)
+int	cr_isnum(char *av)
 {
 	int	i;
 
@@ -65,18 +43,29 @@ int	isnum(char *av)
 	return (0);
 }
 
-int	ft_strlen(char *str)
-{
-	int	i;
-
-	i = 0;
-	while (str[i])
-		i++;
-	return (i);
-}
-
-void	error(void)
+void	cr_error(void)
 {
 	write(2, "Error\n", 6);
 	exit(1);
+}
+
+int	cr_repetition(t_cr_ctr *s, int n, int *i)
+{
+	int	j;
+
+	j = 0;
+	while (j < (*i))
+	{
+		if (s->a->arr[j] == n)
+			return (0);
+		j++;
+	}
+	return (1);
+}
+
+void	cr_free_all(t_cr_ctr *s)
+{
+	cr_stack_free(s->a);
+	cr_stack_free(s->b);
+	free(s);
 }

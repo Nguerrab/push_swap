@@ -1,18 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   stack_U2.c                                         :+:      :+:    :+:   */
+/*   cr_stack_U2.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: nguerrab <nguerrab@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/23 19:49:25 by nguerrab          #+#    #+#             */
-/*   Updated: 2026/11/29 18:43:04 by aisfi            ###   ########.fr       */
+/*   Created: 2026/12/03 11:38:11 by nguerrab          #+#    #+#             */
+/*   Updated: 2026/12/03 15:51:38 by nguerrab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../header/push_swap.h"
+#include "cr_push_swap.h"
 
-void	stack_swap(t_stack *s)//valid
+void	cr_stack_swap(t_cr_stack *s)//valid
 {
 	int	tmp;
 
@@ -24,7 +24,7 @@ void	stack_swap(t_stack *s)//valid
 	}
 }
 
-void	stack_free(t_stack *s)//valid
+void	cr_stack_free(t_cr_stack *s)//valid
 {
 	if (!s)
 		return ;
@@ -32,30 +32,22 @@ void	stack_free(t_stack *s)//valid
 	free(s);
 }
 
-int	stack_pop(t_stack *s, int *val)//valid; return = val or ERROR
+void	cr_stack_pop(t_cr_stack *s, int *val)
 {
 	if (s->size == 0)
-		return (0);
+		return ;
 	*val = s->arr[s->head];
 	s->head = (s->head + 1) % s->capacity;
 	s->size--;
-	return (1);
 }
 
-void	rrr(t_ctr *s)//valide
+void	cr_rrr(t_cr_ctr *s)//valide
 {
-	int	a;
-	int	b;
-
-	a = stack_shift_down(s->a);
-	b = stack_shift_down(s->b);
-	if (!a && !b)
-		return ;
-	s->rrr++;
-	write(1, "rrr\n", 4);
+	cr_stack_shift_down(s->a);
+	cr_stack_shift_down(s->b);
 }
 
-void	stack_push(int val, t_stack *s)//3amrha fial
+void	cr_stack_push(int val, t_cr_stack *s)//3amrha fial
 {
 	if (s->size < s->capacity)
 	{

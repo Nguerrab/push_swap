@@ -1,66 +1,55 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   op_stack.c                                         :+:      :+:    :+:   */
+/*   cr_op_stack.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aisfi <marvin@42.fr>                       +#+  +:+       +#+        */
+/*   By: nguerrab <nguerrab@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/20 09:59:40 by aisfi             #+#    #+#             */
-/*   Updated: 2026/11/29 18:40:44 by aisfi            ###   ########.fr       */
+/*   Created: 2026/12/03 11:17:34 by nguerrab          #+#    #+#             */
+/*   Updated: 2026/12/03 15:49:20 by nguerrab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../header/push_swap.h"
+#include "cr_push_swap.h"
 
-void	pa(t_ctr *s)//valide
+void	cr_pa(t_cr_ctr *s)//valide
 {
 	int	val;
 
 	if (s->a->size >= s->a->capacity || s->b->size < 1)
 		return ;
-	if (stack_pop(s->b, &val) == 0)
-		return ;
-	stack_push(val, s->a);
-	s->pa++;
-	write(1, "pa\n", 3);
+	cr_stack_pop(s->b, &val);
+	cr_stack_push(val, s->a);
 }
 
-void	pb(t_ctr *s)//valide
+void	cr_pb(t_cr_ctr *s)//valide
 {
 	int	val;
 
 	if (s->b->size >= s->b->capacity || s->a->size < 1)
 		return ;
-	stack_pop(s->a, &val);
-	stack_push(val, s->b);
-	s->pb++;
-	write(1, "pb\n", 3);
+	cr_stack_pop(s->a, &val);
+	cr_stack_push(val, s->b);
 }
 
-void	sa(t_ctr *s)//valid
+void	cr_sa(t_cr_ctr *s)//valid
 {
 	if (s->a->size < 2)
 		return ;
-	stack_swap(s->a);
-	s->sa++;
-	write(1, "sa\n", 3);
+	cr_stack_swap(s->a);
 }
 
-void	sb(t_ctr *s)//valid
+void	cr_sb(t_cr_ctr *s)//valid
 {
 	if (s->b->size < 2)
 		return ;
-	stack_swap(s->b);
-	s->sb++;
-	write(1, "sb\n", 3);
+	cr_stack_swap(s->b);
 }
 
-void	ss(t_ctr *s)//valid
+void	cr_ss(t_cr_ctr *s)//valid
 {
 	if (s->a->size < 2 && s->b->size < 2)
 		return ;
-	stack_swap(s->a);
-	stack_swap(s->b);
-	s->ss++;
-	write(1, "ss\n", 3);
+	cr_stack_swap(s->a);
+	cr_stack_swap(s->b);
 }
