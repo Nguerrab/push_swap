@@ -6,7 +6,7 @@
 /*   By: aisfi <marvin@42.fr>                       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 15:46:18 by aisfi             #+#    #+#             */
-/*   Updated: 2026/12/04 16:10:19 by nguerrab         ###   ########.fr       */
+/*   Updated: 2026/12/05 15:25:11 by nguerrab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,6 +57,7 @@ typedef struct s_flag
 
 int		stack_is_sorted(t_ctr *s);
 int		stack_pop(t_stack *s, int *val);
+int		min_rotation(t_stack *s);
 int		stack_shift_up(t_stack *s);
 int		stack_shift_down(t_stack *s);
 int		isallnum(char *av);
@@ -72,6 +73,7 @@ int		*ranking(t_stack *a);
 int		small_nbr_sort(t_ctr *s);
 int		stor_flag(char *argv, t_flag *f);
 void	ft_bflag(t_flag *f);
+void	move_to_min(int min, t_ctr *s);
 void	error_and_f(t_flag *f);
 void	ft_bench(t_ctr *s);
 void	ft_free_all(t_ctr *s, t_flag *f);

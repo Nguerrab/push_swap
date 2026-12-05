@@ -6,13 +6,13 @@
 /*   By: aisfi <marvin@42.fr>                       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 10:52:54 by aisfi             #+#    #+#             */
-/*   Updated: 2026/12/02 14:03:23 by nguerrab         ###   ########.fr       */
+/*   Updated: 2026/12/05 15:43:28 by nguerrab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../header/push_swap.h"
 
-static int	min_rotation(t_stack *s)
+int	min_rotation(t_stack *s)
 {
 	int	min;
 	int	index;
@@ -35,7 +35,7 @@ static int	min_rotation(t_stack *s)
 	return (r);
 }
 
-static void	move_to_min(int min, t_ctr *s)
+void	move_to_min(int min, t_ctr *s)
 {
 	int	i;
 
